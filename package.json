@@ -1,0 +1,22 @@
+{
+  "name": "rikbuild",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AI app builder milik sendiri: prompt \u2192 rencana \u2192 kode \u2192 build \u2192 auto-fix \u2192 preview \u2192 GitHub",
+  "workspaces": [
+    "apps/server",
+    "apps/web"
+  ],
+  "scripts": {
+    "setup": "npm install && npm run template:install && npm -w apps/server run db:push",
+    "template:install": "cd template && npm install",
+    "dev": "concurrently -n server,web -c blue,green \"npm -w apps/server run dev\" \"npm -w apps/web run dev\"",
+    "build": "npm -w apps/server run build && npm -w apps/web run build",
+    "start": "npm -w apps/server run start",
+    "typecheck": "npm -w apps/server run typecheck && npm -w apps/web run typecheck",
+    "test": "npm -w apps/server run test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

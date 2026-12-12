@@ -1,0 +1,35 @@
+{
+  "name": "@rikbuild/server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --clear-screen=false src/index.ts",
+    "build": "prisma generate && tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "typecheck": "prisma generate && tsc --noEmit -p tsconfig.json",
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate deploy",
+    "test": "tsx test/tools.test.mts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@fastify/cors": "^11.0.0",
+    "@fastify/static": "^9.0.0",
+    "@octokit/rest": "^22.0.0",
+    "@prisma/client": "^6.19.0",
+    "dotenv": "^16.4.7",
+    "fastify": "^5.4.0",
+    "simple-git": "^3.27.0",
+    "zod": "^3.24.1"
+  },
+  "optionalDependencies": {
+    "playwright-core": "^1.50.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "prisma": "^6.19.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

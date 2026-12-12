@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-ink: #1F2350;       /* indigo tua: teks & elemen utama */
+  --color-ink-soft: #4B5078;
+  --color-mute: #7A7F9E;
+  --color-paper: #F4F5FA;     /* latar kerja */
+  --color-panel: #FFFFFF;
+  --color-line: #DCDFEC;
+  --color-kunyit: #E3A21A;    /* aktivitas agent */
+  --color-kunyit-soft: #FCF3DD;
+  --color-giok: #1F8A6E;      /* build sukses */
+  --color-giok-soft: #E2F3EE;
+  --color-bata: #C2413B;      /* error */
+  --color-bata-soft: #FBE9E8;
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-paper text-ink font-sans antialiased; }
+
+:focus-visible:not(textarea) { outline: 2px solid var(--color-kunyit); outline-offset: 2px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+.prose-chat p { margin: 0.35rem 0; }
+.prose-chat ul { list-style: disc; padding-left: 1.2rem; margin: 0.35rem 0; }
+.prose-chat ol { list-style: decimal; padding-left: 1.2rem; margin: 0.35rem 0; }
+.prose-chat code { @apply font-mono text-[0.85em] bg-paper px-1 py-0.5 rounded; }
+.prose-chat strong { font-weight: 700; }
+
+@keyframes knot-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgb(227 162 26 / 0.5); } 50% { box-shadow: 0 0 0 6px rgb(227 162 26 / 0); } }
+.knot-live { animation: knot-pulse 1.4s ease-in-out infinite; }

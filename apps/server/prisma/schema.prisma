@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String?
+  /// "owner/repo" setelah terhubung ke GitHub
+  githubRepo  String?
+  /// push otomatis ke GitHub setiap kali agent selesai dengan build hijau
+  autoPush    Boolean   @default(true)
+  /// status build terakhir: "ok" | "error" | "none"
+  buildStatus String    @default("none")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  messages    Message[]
+  versions    Version[]
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  /// "user" | "assistant"
+  role      String
+  content   String
+  /// jejak langkah agent (rencana, file yang diubah, hasil build) untuk ditampilkan ulang
+  events    Json?
+  /// total token yang dipakai untuk balasan ini
+  tokensIn  Int      @default(0)
+  tokensOut Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([projectId, createdAt])
+}
+
+model Version {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  commitSha String
+  summary   String
+  createdAt DateTime @default(now())
+
+  @@index([projectId, createdAt])
+}

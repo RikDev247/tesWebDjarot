@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+*.log
+workspaces/
+template/node_modules/
+template/dist/
+.DS_Store
